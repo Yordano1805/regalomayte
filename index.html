@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños 🎉</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:"Poppins", sans-serif;
+  overflow:hidden;
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  background-size: 600% 600%;
+  animation: fondo 10s ease infinite;
+  color:white;
+  text-align:center;
+}
+@keyframes fondo {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.container {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  transition:opacity 1s ease;
+  width:90%;
+}
+.hidden { display:none; }
+h1 {
+  font-size:2.2em;
+  margin-bottom:30px;
+  animation:texto 2s infinite alternate;
+  color: white;
+}
+@keyframes texto {
+  from{text-shadow:0 0 10px #fff,0 0 20px #ff00aa;}
+  to{text-shadow:0 0 20px #00ffff,0 0 40px #ff00aa;}
+}
+button {
+  background:#ff4fa1;
+  color:white;
+  border:none;
+  padding:15px 30px;
+  font-size:1.2em;
+  border-radius:15px;
+  cursor:pointer;
+  transition: transform 0.2s;
+}
+button:hover { transform:scale(1.1); background:#ff0077; }
+.emoji { position:absolute; font-size:2rem; animation:flotar 4s linear infinite; }
+@keyframes flotar {
+  0%{transform:translateY(0) rotate(0deg); opacity:1;}
+  100%{transform:translateY(-600px) rotate(360deg); opacity:0;}
+}
+.birthday-img { width:300px; max-width:90%; border-radius:15px; box-shadow:0 0 20px rgba(0,0,0,0.4); margin-top:10px; }
+.heart, .balloon { position:absolute; font-size:2.2em; animation:subir 6s linear infinite; }
+@keyframes subir { 0%{transform:translateY(100vh);opacity:1;} 100%{transform:translateY(-10vh);opacity:0;} }
+.final-text {
+  font-size:1.5em;
+  color:white;
+  text-shadow: 0 0 10px #ff00aa, 0 0 20px #00ffff;
+}
+@media (max-width:600px){
+  h1{font-size:1.5em;}
+  button{font-size:16px; padding:10px 18px;}
+  .final-text{font-size:1.2em;}
+}
+
+/* Video modal */
+.video-modal, .baile-modal {
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:500px;
+  background: rgba(0,0,0,0.95);
+  border-radius:20px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 0 30px #ff00aa, 0 0 60px #00ffff, 0 0 90px #ff00aa;
+  animation: neonBorder 1.5s ease-in-out infinite alternate;
+  z-index:999;
+}
+@keyframes neonBorder {
+  0% { box-shadow: 0 0 30px #ff00aa, 0 0 60px #00ffff, 0 0 90px #ff00aa; }
+  50% { box-shadow: 0 0 50px #ff00aa, 0 0 100px #00ffff, 0 0 120px #ff00aa; }
+  100% { box-shadow: 0 0 30px #ff00aa, 0 0 60px #00ffff, 0 0 90px #ff00aa; }
+}
+.video-modal video {
+  width:100%;
+  border-radius:15px;
+  box-shadow:0 0 20px #00ffff;
+  margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<!-- ETAPA 1 -->
+<div class="container" id="stage1">
+  <h1>🎉 HOY ES TU CUMPLEAÑOS 🎉</h1>
+  <button id="btnStart">TOCA AQUÍ</button>
+</div>
+
+<!-- ETAPA 2 -->
+<div class="container hidden" id="stage2">
+  <h1>😢 PERO TE TOCA TRABAJAR 😢</h1>
+  <div id="emojis"></div>
+  <button id="btnNext" class="hidden">PERO TOCA AQUÍ</button>
+</div>
+
+<!-- ETAPA 3 -->
+<div class="container hidden" id="stage3">
+  <h1 id="felizTexto">🎂 ¡Feliz Cumpleaños! 🎂</h1>
+  <img id="imagenFeliz" src="imagen.jpg" alt="Feliz Cumpleaños" class="birthday-img">
+  <p id="ninitaTexto" class="final-text">Ñañita querida 💖🎂💝</p>
+  <audio id="music" src="melodia.mp3"></audio>
+  <button id="btnBaile" class="hidden">ESPERA, ESPERA TOCA AQUÍ 💃</button>
+</div>
+
+<script>
+// ELEMENTOS
+const stage1 = document.getElementById("stage1");
+const stage2 = document.getElementById("stage2");
+const stage3 = document.getElementById("stage3");
+const btnStart = document.getElementById("btnStart");
+const btnNext = document.getElementById("btnNext");
+const btnBaile = document.getElementById("btnBaile");
+const emojisContainer = document.getElementById("emojis");
+const music = document.getElementById("music");
+
+const felizTexto = document.getElementById("felizTexto");
+const ninitaTexto = document.getElementById("ninitaTexto");
+const imagenFeliz = document.getElementById("imagenFeliz");
+
+// ETAPA 1 -> 2
+btnStart.addEventListener("click", () => {
+  stage1.classList.add("hidden");
+  stage2.classList.remove("hidden");
+  generarEmojis();
+  setTimeout(() => btnNext.classList.remove("hidden"), 4000);
+});
+
+// ETAPA 2 -> 3
+btnNext.addEventListener("click", () => {
+  stage2.classList.add("hidden");
+  stage3.classList.remove("hidden");
+  music.play();
+  generarGlobosYCorazones();
+  setTimeout(() => btnBaile.classList.remove("hidden"), 4000);
+});
+
+// ETAPA 3 -> Ventana baile
+btnBaile.addEventListener("click", () => {
+  btnBaile.style.display = "none"; // Ocultar botón
+  felizTexto.style.display = "none";
+  ninitaTexto.style.display = "none";
+  imagenFeliz.style.display = "none";
+
+  // Crear modal de "TE DEJO ESTE BAILE"
+  const baileModal = document.createElement("div");
+  baileModal.classList.add("baile-modal");
+  baileModal.innerHTML = `<h2 class="final-text">💃 TE DEJO ESTE BAILE 💃</h2>`;
+  document.body.appendChild(baileModal);
+
+  // Después de 3 segundos, agregar botón Báilalo Gordis
+  setTimeout(() => {
+    const bailaBtn = document.createElement("button");
+    bailaBtn.textContent = "Báilalo Gordis 💞";
+    bailaBtn.style.marginTop = "20px";
+    bailaBtn.style.padding = "12px 25px";
+    bailaBtn.style.borderRadius = "10px";
+    bailaBtn.style.background = "#ff4fa1";
+    bailaBtn.style.color = "white";
+    bailaBtn.style.border = "none";
+    bailaBtn.style.cursor = "pointer";
+    baileModal.appendChild(bailaBtn);
+
+    bailaBtn.addEventListener("click", () => {
+      baileModal.remove();
+
+      // Crear modal video final
+      const videoModal = document.createElement("div");
+      videoModal.classList.add("video-modal");
+      videoModal.innerHTML = `
+        <video id="video" controls>
+          <source src="video.mp4" type="video/mp4">
+          Tu navegador no soporta el video.
+        </video>
+        <button id="closeVideo" style="margin-top:15px; padding:10px 20px; border-radius:10px; background:#ff4fa1; color:white; border:none; cursor:pointer;">Cerrar</button>
+      `;
+      document.body.appendChild(videoModal);
+
+      const video = videoModal.querySelector("#video");
+      const closeBtn = videoModal.querySelector("#closeVideo");
+      video.play();
+
+      closeBtn.addEventListener("click", () => {
+        video.pause();
+        videoModal.remove();
+      });
+    });
+  }, 3000);
+});
+
+// EMOJIS TRISTES
+function generarEmojis() {
+  const emojis = ["😢","😭","😞","😩","😔"];
+  for(let i=0;i<25;i++){
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    emoji.style.left = Math.random()*100+"vw";
+    emoji.style.top = Math.random()*100+"vh";
+    emoji.style.animationDuration = (2+Math.random()*3)+"s";
+    emojisContainer.appendChild(emoji);
+    setTimeout(()=>emoji.remove(),4000);
+  }
+}
+
+// GLOBOS Y CORAZONES
+function generarGlobosYCorazones() {
+  const emojis = ["🎈","💖","🎈","💞","🎈","💗"];
+  for(let i=0;i<30;i++){
+    const e = document.createElement("div");
+    e.classList.add(Math.random()>0.5 ? "balloon" : "heart");
+    e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left = Math.random()*100+"vw";
+    e.style.animationDuration = (4+Math.random()*4)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),7000);
+  }
+}
+</script>
+
+</body>
+</html>
+
